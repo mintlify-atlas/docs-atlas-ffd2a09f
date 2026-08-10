@@ -1,5 +1,5 @@
 ---
-title: "Secure Crypt Frequently Asked Questions"
+title: "Secure Crypt FAQ: Passwords, Files, and Encryption"
 sidebarTitle: "FAQ"
 description: "Answers to common questions about Secure Crypt, including password recovery, file compatibility, performance, and the Force Lock feature."
 ---
@@ -14,7 +14,7 @@ If the password is lost, the encrypted data is permanently inaccessible. There i
 **Best practice:** Store your password in a reputable password manager before locking any important files.
 </Accordion>
 
-<Accordion title="Why does the app show 'Access Denied: Mandatory lock. Use Quick View.'?">
+<Accordion title="Why does the app show 'Mandatory lock. Use Quick View.'?">
 The file was encrypted with the **Force Password Every Time** checkbox enabled (the "Force Lock" option). When this option is active at lock time, Secure Crypt writes the byte `0x4D` (ASCII `'M'`) as the first byte of the file header.
 
 When you later attempt a permanent **Unlock File** or **Unlock Folder** operation, Secure Crypt reads that flag byte before prompting for a password. If it equals `b'M'`, the permanent unlock is rejected immediately and the message is shown.

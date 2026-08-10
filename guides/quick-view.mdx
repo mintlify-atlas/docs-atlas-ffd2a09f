@@ -1,5 +1,5 @@
 ---
-title: "Quick View: Open Encrypted Files Without Permanently Unlocking"
+title: "Quick View: Open Encrypted Files Without Unlocking"
 sidebarTitle: "Quick View"
 description: "Quick View decrypts a file to a temporary location, opens it in its default application, and automatically re-encrypts it when you click Save & Relock."
 ---
@@ -34,7 +34,7 @@ The full Quick View lifecycle proceeds as follows:
     A file picker opens filtered to `*.scrypt` files. Browse to and select the encrypted file you want to view.
   </Step>
   <Step title="Enter the password">
-    A dialog prompts **"Enter password to view this file:"**. Type the correct password. If the password is wrong, you will see **"Decryption Error — Incorrect password or corrupted data."** and the operation is aborted.
+    A dialog prompts **"Enter password to view this file:"**. Type the correct password. If the password is wrong, you will see an error dialog titled **"Decryption Error"** with the message **"Incorrect password or corrupted data."** and the operation is aborted.
   </Step>
   <Step title="File opens in the default application">
     The decrypted file is opened by the OS default handler. For example, a `.docx` file opens in your word processor, a `.jpg` opens in your image viewer, and a `.txt` opens in your text editor.
@@ -51,7 +51,7 @@ The full Quick View lifecycle proceeds as follows:
 </Steps>
 
 <Tip>
-  Always save your work inside the external application **and close it** before clicking **SAVE EDITS & RELOCK**. The relock step reads the temp file directly from disk. If the application still has the file open (for example, some Office applications hold an exclusive lock while the document is open), Secure Crypt will show **"Save Error — Could not save changes. Ensure file is closed."** and abort without modifying the original.
+  Always save your work inside the external application **and close it** before clicking **SAVE EDITS & RELOCK**. The relock step reads the temp file directly from disk. If the application still has the file open (for example, some Office applications hold an exclusive lock while the document is open), Secure Crypt will show an error dialog titled **"Save Error"** with the message **"Could not save changes. Ensure file is closed."** and abort without modifying the original.
 </Tip>
 
 ---
@@ -101,7 +101,7 @@ This double-click workflow provides a seamless experience that feels identical t
 When a file is locked with the **Force Password Every Time** checkbox enabled, Secure Crypt writes an `M` flag byte at position 0 of the encrypted archive. Files carrying this flag are **mandatory-lock** files.
 
 <Warning>
-  Mandatory-lock files can **only** be opened via Quick View. Attempting to use **UNLOCK FILE** or **UNLOCK FOLDER** on a mandatory-lock file will show **"Access Denied — Mandatory lock. Use Quick View."** and the permanent decryption will be blocked. This restriction cannot be bypassed without knowledge of the password, and it persists across every Quick View re-encryption cycle because the `M` flag is copied verbatim into each new encrypted file.
+  Mandatory-lock files can **only** be opened via Quick View. Attempting to use **UNLOCK FILE** or **UNLOCK FOLDER** on a mandatory-lock file will show an error dialog titled **"Access Denied"** with the message **"Mandatory lock. Use Quick View."** and the permanent decryption will be blocked. This restriction cannot be bypassed without knowledge of the password, and it persists across every Quick View re-encryption cycle because the `M` flag is copied verbatim into each new encrypted file.
 </Warning>
 
 See the [Locking Files guide](/guides/locking-files) for more detail on how to apply the Force Lock flag when encrypting.
@@ -112,4 +112,6 @@ See the [Locking Files guide](/guides/locking-files) for more detail on how to a
 
 <Warning>
   If you close the floating **Save & Relock** dialog by clicking the **✕** button, Secure Crypt immediately deletes the temporary directory with `shutil.rmtree` and discards the dialog. **Any edits you made to the temp file are lost.** The original `.scrypt` file is left untouched — it still contains the data as it was before you started Quick View. There is no undo or recovery for discarded edits.
+
+  If the file was opened via a Windows double-click (i.e., Secure Crypt was launched with the file path as a command-line argument), closing the dialog with **✕** also exits the application entirely.
 </Warning>

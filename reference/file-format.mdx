@@ -1,5 +1,5 @@
 ---
-title: "Secure Crypt Encrypted File Format Specification"
+title: "Secure Crypt Encrypted File Format Specification Guide"
 sidebarTitle: "File Format"
 description: "The .scrypt and .scryptfold binary file format used by Secure Crypt. Documents the header layout, flag byte, salt, nonce, and ciphertext fields."
 ---
@@ -75,4 +75,4 @@ The first byte of every Secure Crypt file is a flag that controls how the file m
 | ASCII `'M'` | `0x4D` | **Mandatory / Force Lock** — file was encrypted with the Force Password Every Time option. Permanent unlocking is blocked; Quick View only. |
 | Any other byte | — | **Standard encrypted file** — can be permanently unlocked with the correct password. |
 
-When Secure Crypt's **Unlock File** or **Unlock Folder** button is used, the application reads this flag byte before prompting for a password. If the byte equals `b'M'`, the unlock is rejected immediately with the message `"Access Denied: Mandatory lock. Use Quick View."` — no password is ever tried for a permanent unlock of a Force Lock file.
+When Secure Crypt's **Unlock File** or **Unlock Folder** button is used, the application reads this flag byte before prompting for a password. If the byte equals `b'M'`, the unlock is rejected immediately with a dialog titled `"Access Denied"` and the message `"Mandatory lock. Use Quick View."` — no password is ever tried for a permanent unlock of a Force Lock file.

@@ -1,5 +1,5 @@
 ---
-title: "Share Encrypted Files Safely Using Secure Crypt"
+title: "How to Share Encrypted Files Safely Using Secure Crypt"
 sidebarTitle: "Sharing Files"
 description: "Send Secure Crypt encrypted files to others. Learn how recipients can install the app, open encrypted files, and handle the Force Lock flag."
 ---
@@ -59,7 +59,7 @@ Copy this file into the same folder or attachment as your encrypted file. It tel
 The **Force Password Every Time** checkbox in Secure Crypt enables Mandatory Lock mode. When you lock a file with this option enabled, an `M` flag byte is written at position 0 of the encrypted archive. This flag is permanent and cannot be stripped without knowing the password.
 
 <Info>
-  A recipient who receives a force-locked (mandatory-lock) file can **only open it via Quick View** — they must enter the password every time and can never produce a permanently decrypted copy on their disk. The **UNLOCK FILE** and **UNLOCK FOLDER** buttons will refuse to process the file and show **"Access Denied — Mandatory lock. Use Quick View."**
+  A recipient who receives a force-locked (mandatory-lock) file can **only open it via Quick View** — they must enter the password every time and can never produce a permanently decrypted copy on their disk. The **UNLOCK FILE** and **UNLOCK FOLDER** buttons will refuse to process the file and show an error dialog titled **"Access Denied"** with the message **"Mandatory lock. Use Quick View."**
 
   This is useful in scenarios such as:
   - **Read-only sharing** — you want the recipient to read the document but not retain a plaintext copy.
