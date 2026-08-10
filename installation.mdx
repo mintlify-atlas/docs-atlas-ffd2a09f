@@ -1,0 +1,159 @@
+---
+title: "Install Secure Crypt on Windows, macOS, and Linux"
+sidebarTitle: "Installation"
+description: "Download and install the Secure Crypt standalone executable for your operating system. No Python runtime or additional dependencies required."
+---
+
+Installing Secure Crypt is as simple as downloading a single prebuilt binary for your operating system and running it — there is no installer wizard, no package manager command, and no Python runtime to set up. The binary is produced by PyInstaller and bundles everything the application needs, including the cryptography library, into one self-contained file.
+
+<Warning>
+  Place the Secure Crypt executable on your Desktop for the easiest access. Because the app encrypts and decrypts files at arbitrary paths on your filesystem, keeping it in a predictable, easily-reachable location avoids friction when you need it quickly.
+</Warning>
+
+## Platform Instructions
+
+<Tabs>
+  <Tab title="Windows">
+    **1. Download the executable**
+
+    Go to the [Secure Crypt GitHub Releases page](https://github.com/Anzi001/Secure-Crypt/releases) and download `SecureCrypt_Win.exe` from the latest release.
+
+    **2. Place it on your Desktop**
+
+    Move `SecureCrypt_Win.exe` to your Desktop (or any folder you prefer).
+
+    **3. Bypass Windows SmartScreen**
+
+    Because the executable is not signed with a commercial code-signing certificate, Windows Defender SmartScreen will show a blue warning dialog on first launch. To proceed:
+
+    1. Double-click `SecureCrypt_Win.exe`.
+    2. When the blue **"Windows protected your PC"** dialog appears, click **More info** (the small link near the bottom of the dialog).
+    3. A **Run anyway** button will appear. Click it.
+    4. The app will launch. On subsequent runs you can open it normally without the SmartScreen prompt.
+
+    **4. File associations are registered automatically**
+
+    On Windows, Secure Crypt calls `reg_assoc()` on startup to register `.scrypt` and `.scryptfold` file associations in the Windows Registry. After the first launch, double-clicking a `.scrypt` or `.scryptfold` file will open a password prompt directly without needing to open the main window first.
+  </Tab>
+  <Tab title="macOS">
+    **1. Download the archive**
+
+    Go to the [Secure Crypt GitHub Releases page](https://github.com/Anzi001/Secure-Crypt/releases) and download `SecureCrypt_Mac.zip` from the latest release.
+
+    **2. Unzip the archive**
+
+    Double-click `SecureCrypt_Mac.zip` in Finder, or run:
+
+    ```bash
+    unzip SecureCrypt_Mac.zip
+    ```
+
+    This extracts `SecureCrypt_Mac.app`.
+
+    **3. Move the app to your Desktop**
+
+    Drag `SecureCrypt_Mac.app` to your Desktop or to your Applications folder.
+
+    **4. Open the app for the first time with Right-Click → Open**
+
+    Because Secure Crypt is not notarized by Apple, macOS Gatekeeper will block a direct double-click on first launch. To bypass this:
+
+    1. **Right-click** (or Control-click) `SecureCrypt_Mac.app`.
+    2. Select **Open** from the context menu.
+    3. A dialog will appear asking if you are sure you want to open an app from an unidentified developer. Click **Open**.
+    4. The app will launch. From this point on, you can double-click it normally.
+
+    <Note>
+      Do **not** double-click the app on its first launch — macOS will silently refuse to open it without the Right-Click → Open flow described above.
+    </Note>
+  </Tab>
+  <Tab title="Linux">
+    **1. Download the binary**
+
+    Go to the [Secure Crypt GitHub Releases page](https://github.com/Anzi001/Secure-Crypt/releases) and download `SecureCrypt_Linux` from the latest release.
+
+    **2. Make it executable**
+
+    Open a terminal in the directory where you saved the file and run:
+
+    ```bash
+    chmod +x SecureCrypt_Linux
+    ```
+
+    **3. Launch the application**
+
+    Run it from the terminal:
+
+    ```bash
+    ./SecureCrypt_Linux
+    ```
+
+    Alternatively, if your file manager supports executing files (e.g., Nautilus, Dolphin, Thunar), you can double-click the file after marking it executable. In most file managers this requires enabling **"Allow executing file as program"** in the file's Properties → Permissions tab.
+  </Tab>
+</Tabs>
+
+## System Requirements
+
+| Requirement | Details |
+|---|---|
+| **Python** | Not required — Python 3.11 is bundled inside the binary by PyInstaller |
+| **cryptography library** | Not required — bundled inside the binary |
+| **Operating system** | Windows 10+, macOS 10.15+, or a modern Linux distribution (x86-64) |
+| **Disk space** | ~30–50 MB for the binary |
+| **RAM** | No specific minimum; large files are processed in memory, so a few hundred MB of free RAM is recommended for large encryptions |
+
+## Building from Source
+
+If you prefer to build the executable yourself rather than downloading a prebuilt binary, you can reproduce exactly what the CI workflow produces.
+
+**Prerequisites**
+
+- [Python 3.11](https://www.python.org/downloads/)
+- `pip` (bundled with Python)
+- The repository cloned locally
+
+**Clone the repository**
+
+```bash
+git clone https://github.com/Anzi001/Secure-Crypt.git
+cd Secure-Crypt
+```
+
+**Install build dependencies**
+
+```bash
+pip install pyinstaller cryptography
+```
+
+**Build for your platform**
+
+Run the PyInstaller command that matches your operating system. These are the exact commands used in the CI workflow (`.github/workflows/build.yml`):
+
+<Tabs>
+  <Tab title="Windows">
+    ```bash
+    pyinstaller --noconsole --onefile --icon="icon.ico" --name "SecureCrypt_Win" --add-data "vault_engine.py:." main.py
+    ```
+
+    The output binary will be at `dist/SecureCrypt_Win.exe`.
+  </Tab>
+  <Tab title="macOS">
+    ```bash
+    pyinstaller --noconsole --onefile --windowed --icon="icon.icns" --name "SecureCrypt_Mac" --add-data "vault_engine.py:." main.py
+    cd dist && zip -r ../SecureCrypt_Mac.zip SecureCrypt_Mac.app
+    ```
+
+    The output app bundle is at `dist/SecureCrypt_Mac.app`, and the distributable archive is `SecureCrypt_Mac.zip` in the repo root.
+  </Tab>
+  <Tab title="Linux">
+    ```bash
+    pyinstaller --noconsole --onefile --name "SecureCrypt_Linux" --add-data "vault_engine.py:." main.py
+    ```
+
+    The output binary will be at `dist/SecureCrypt_Linux`.
+  </Tab>
+</Tabs>
+
+<Note>
+  The `--add-data "vault_engine.py:."` flag tells PyInstaller to bundle `vault_engine.py` alongside `main.py` inside the executable. This is required because `main.py` imports it at runtime as `import vault_engine as ve`.
+</Note>

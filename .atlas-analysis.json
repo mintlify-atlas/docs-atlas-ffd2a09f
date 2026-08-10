@@ -1,0 +1,66 @@
+{
+  "projectType": "general",
+  "projectName": "Secure Crypt",
+  "projectDescription": "A cross-platform desktop application that encrypts and decrypts files and folders using AES-256-GCM, distributed as standalone executables for Windows, macOS, and Linux.",
+  "theme": "almond",
+  "primaryColor": "#2c3e50",
+  "lightColor": "#27ae60",
+  "darkColor": "#1a252f",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Using Secure Crypt",
+            "pages": [
+              "guides/locking-files",
+              "guides/quick-view",
+              "guides/sharing-encrypted-files"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/file-format",
+              "reference/encryption-details",
+              "reference/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "AES-256-GCM authenticated encryption",
+    "Lock and unlock individual files",
+    "Lock and unlock entire folders (zip-based)",
+    "Quick View mode — temporarily decrypts a file for editing, then re-encrypts on save",
+    "Force Password (Mandatory Lock) flag that prevents permanent unlocking",
+    "Cross-platform: Windows, macOS, Linux standalone executables",
+    "Windows file-type association registration for .scrypt / .scryptfold files",
+    "PBKDF2-SHA256 key derivation with per-file random salt and nonce"
+  ],
+  "publicApiSurface": [
+    "Lock File — encrypts a single file to a .scrypt file",
+    "Unlock File — permanently decrypts a .scrypt file",
+    "Lock Folder — zips and encrypts a folder to a .scryptfold file",
+    "Unlock Folder — decrypts and unzips a .scryptfold file",
+    "Quick View File — temporarily decrypts, opens, then auto-relocks a file",
+    "Quick View Folder — temporarily decrypts, opens, then auto-relocks a folder",
+    "Force Password / Mandatory Lock — marks an encrypted file as Quick-View-only",
+    "vault_engine.crypt(pwd, salt, nonce, data, enc) — core AES-256-GCM encrypt/decrypt",
+    "vault_engine.run_task(enc, path, pwd, popup, is_folder, force_lock) — threaded task runner",
+    "vault_engine.reg_assoc() — Windows registry file-type association",
+    "vault_engine.open_file(path) — cross-platform file/folder opener",
+    "vault_engine.zip_dir(src, dst) — zip a directory for folder encryption"
+  ]
+}

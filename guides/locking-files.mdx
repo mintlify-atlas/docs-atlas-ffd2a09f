@@ -1,0 +1,128 @@
+---
+title: "Lock and Unlock Files and Folders with Secure Crypt"
+sidebarTitle: "Locking Files"
+description: "Permanently encrypt individual files or entire folder trees using Secure Crypt. Locked files are replaced with .scrypt or .scryptfold encrypted archives."
+---
+
+Secure Crypt's **Permanent Tools** give you full, persistent control over your encrypted files. When you lock a file, the original is deleted and replaced with an AES-256-GCM encrypted archive — the only way back is the correct password. This guide walks through locking and unlocking individual files and entire folder trees, and explains the Force Lock option that prevents permanent decryption.
+
+---
+
+## Locking a single file
+
+Locking a file encrypts it in-place. The original file is deleted and replaced by a `.scrypt` file carrying the same name with `.scrypt` appended. For example, `report.pdf` becomes `report.pdf.scrypt`.
+
+<Steps>
+  <Step title="Click 'LOCK FILE'">
+    In the **Permanent Tools** section of the Secure Crypt window, click the **🔒 LOCK FILE** button.
+  </Step>
+  <Step title="Select a file">
+    A file picker opens. Browse to and select any file you want to encrypt. There are no restrictions on file type.
+  </Step>
+  <Step title="Enter a password">
+    A dialog prompts **"Enter password:"**. Type the password you want to use to protect this file.
+  </Step>
+  <Step title="Confirm the password">
+    A second dialog prompts **"Confirm password:"**. Re-enter the same password. If the two entries do not match, the operation is cancelled automatically.
+  </Step>
+  <Step title="Wait for encryption">
+    A **Processing…** window appears with an indeterminate progress bar while the file is encrypted. Do not close the app during this step.
+  </Step>
+  <Step title="Lock complete">
+    The original file is deleted and replaced by `filename.ext.scrypt` in the same directory. The `.scrypt` extension is **appended** to the existing filename — it is not a replacement. `photo.jpg` becomes `photo.jpg.scrypt`.
+  </Step>
+</Steps>
+
+<Warning>
+  There is no password recovery mechanism. If you lose the password, the encrypted file cannot be recovered. Store your password somewhere safe before locking important files.
+</Warning>
+
+---
+
+## Unlocking a single file
+
+Unlocking permanently decrypts the `.scrypt` file and restores the original file in the same location.
+
+<Steps>
+  <Step title="Click 'UNLOCK FILE'">
+    In the **Permanent Tools** section, click the **🔓 UNLOCK FILE** button.
+  </Step>
+  <Step title="Select the .scrypt file">
+    The file picker opens filtered to `*.scrypt` files. Select the encrypted file you want to unlock.
+  </Step>
+  <Step title="Enter the password">
+    Enter the password that was used when locking the file.
+  </Step>
+  <Step title="Unlock complete">
+    The `.scrypt` file is deleted and the original file is restored to its prior location with its original filename.
+  </Step>
+</Steps>
+
+<Note>
+  All encryption and decryption tasks run in a background thread. The Secure Crypt window stays fully responsive while large files are processed.
+</Note>
+
+---
+
+## Locking a folder
+
+When you lock a folder, Secure Crypt first compresses the entire directory tree into a ZIP archive, then encrypts those ZIP bytes using AES-256-GCM. The resulting `.scryptfold` file is a single encrypted blob that preserves the original folder structure internally.
+
+<Steps>
+  <Step title="Click 'LOCK FOLDER'">
+    In the **Permanent Tools** section, click the **📂 LOCK FOLDER** button.
+  </Step>
+  <Step title="Select a folder">
+    A directory picker opens. Select the root folder you want to encrypt. All subfolders and files within it are included.
+  </Step>
+  <Step title="Enter and confirm a password">
+    Enter a password and confirm it in the second dialog. If the two entries do not match, the operation is cancelled.
+  </Step>
+  <Step title="Wait for encryption">
+    Secure Crypt zips the folder tree, encrypts the resulting archive, and writes the `.scryptfold` file. A progress bar is shown during this step.
+  </Step>
+  <Step title="Lock complete">
+    The original folder is deleted and replaced by `foldername.scryptfold` in the same parent directory. The entire folder hierarchy is preserved inside the encrypted archive.
+  </Step>
+</Steps>
+
+---
+
+## Unlocking a folder
+
+<Steps>
+  <Step title="Click 'UNLOCK FOLDER'">
+    In the **Permanent Tools** section, click the **📂 UNLOCK FOLDER** button.
+  </Step>
+  <Step title="Select the .scryptfold file">
+    The file picker opens filtered to `*.scryptfold` files. Select the encrypted folder archive you want to restore.
+  </Step>
+  <Step title="Enter the password">
+    Enter the password that was set when the folder was locked.
+  </Step>
+  <Step title="Unlock complete">
+    Secure Crypt decrypts the archive, extracts the ZIP, and restores the full folder tree to the original location. The `.scryptfold` file is deleted.
+  </Step>
+</Steps>
+
+<Note>
+  Unlocking runs in a background thread. Restoring large folder trees may take a moment depending on disk speed, but the UI remains responsive throughout.
+</Note>
+
+---
+
+## Force Lock (Mandatory Lock)
+
+The **Force Password Every Time** checkbox, located near the top of the Secure Crypt window, enables Mandatory Lock mode. When this checkbox is ticked before locking a file or folder, Secure Crypt writes an `M` flag byte at position 0 of the encrypted file, marking it as a mandatory-lock archive.
+
+**What this means in practice:**
+
+- The recipient (or you) can only open the file using **Quick View** — the temporary, auto-relock workflow.
+- Attempting to use **UNLOCK FILE** or **UNLOCK FOLDER** on a mandatory-lock file will immediately show the error: **"Access Denied — Mandatory lock. Use Quick View."** and refuse to proceed.
+- The `M` flag is preserved every time the file is re-encrypted after a Quick View session, so the restriction persists permanently.
+
+<Warning>
+  If you lock a file with **Force Password Every Time** enabled, that file **can never be permanently unlocked**. Anyone who receives it — including you — will always be required to use Quick View and enter the password every time they open it. Make sure this is the intended behavior before locking.
+</Warning>
+
+This flag is useful when you want to share a file that the recipient can read and edit, but never extract to a fully decrypted state on their disk. See the [Quick View guide](/guides/quick-view) for details on how the temporary-view workflow operates.

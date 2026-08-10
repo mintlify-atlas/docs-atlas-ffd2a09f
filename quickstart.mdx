@@ -1,47 +1,98 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with Secure Crypt in Under a Minute"
+sidebarTitle: "Quickstart"
+description: "Encrypt your first file with Secure Crypt in under a minute. This guide walks through locking a file, unlocking it, and using Quick View for temporary access."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+Secure Crypt is designed to get out of your way — open the app, pick a file, enter a password, and your file is encrypted. This guide walks you through the full encrypt-and-decrypt cycle for a single file, then shows you how to use Quick View for cases where you just need to open a locked file temporarily without permanently unlocking it.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+<Note>
+  All encryption and decryption operations run on a background thread, so the Secure Crypt window stays responsive while your file is being processed. A progress bar popup appears during the operation.
+</Note>
 
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+## Encrypt and Decrypt Your First File
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Launch Secure Crypt">
+    Open the Secure Crypt executable for your platform:
+    - **Windows:** Double-click `SecureCrypt_Win.exe`
+    - **macOS:** Double-click `SecureCrypt_Mac.app` (after completing the first-launch Right-Click → Open step)
+    - **Linux:** Run `./SecureCrypt_Linux` in a terminal, or double-click from your file manager
 
-    ```bash
-    npm install your-package
-    ```
+    The main window opens, showing the Quick View buttons at the top and the permanent **Lock / Unlock** tools below.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
-
-    ```bash
-    your-cli init
-    ```
+  <Step title="Click LOCK FILE and select a file">
+    Under the **Permanent Tools** section, click the **🔒 LOCK FILE** button. A standard file-picker dialog will open. Browse to any file you want to encrypt and select it.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+  <Step title="Enter and confirm a password">
+    A password dialog will appear. Type your password and click **OK**. A second dialog immediately asks you to confirm the password — type it again and click **OK**.
 
-    ```bash
-    your-cli start
-    ```
+    <Warning>
+      There is no password recovery mechanism. If you forget the password you set here, the encrypted file cannot be recovered. Choose a password you will remember, or store it securely in a password manager.
+    </Warning>
+  </Step>
+  <Step title="Wait for processing to complete">
+    A small **Processing...** popup with an indeterminate progress bar appears while the file is being encrypted. When it closes and a success message is shown:
+
+    - The original file has been **deleted**.
+    - In its place is a new file with the same name plus a `.scrypt` extension (e.g., `report.pdf` → `report.pdf.scrypt`).
+
+    The encrypted file contains a 1-byte lock flag, a 16-byte random salt, a 12-byte random nonce, and the AES-256-GCM ciphertext — all in a single binary blob.
+  </Step>
+  <Step title="Decrypt the file by clicking UNLOCK FILE">
+    To get your original file back, click the **🔓 UNLOCK FILE** button. Select the `.scrypt` file you just created from the file picker.
+  </Step>
+  <Step title="Enter the same password">
+    The password dialog appears again. Enter the same password you used when locking the file and click **OK**.
+  </Step>
+  <Step title="The original file is restored">
+    Once the progress popup closes and a success message appears:
+
+    - The `.scrypt` file has been **deleted**.
+    - The original file has been restored with its original name and contents exactly as they were before encryption.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Try Quick View
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+Quick View decrypts a file into a secure temporary directory, opens it in your system's default application, and waits for you to click **Save Edits & Relock** before re-encrypting it — all without permanently unlocking the file. It is the recommended way to work with files that are under Mandatory Lock.
+
+<Steps>
+  <Step title="Click QUICK VIEW FILE">
+    In the Secure Crypt main window, click the **⚡ QUICK VIEW FILE (Auto-Relock)** button at the top. A file picker dialog opens, filtered to `.scrypt` files only. Select the encrypted file you want to view.
+  </Step>
+  <Step title="Enter the password">
+    Enter the file's password in the dialog that appears and click **OK**. Secure Crypt decrypts the file into a temporary directory and opens it in the default application for that file type (e.g., a PDF viewer for `.pdf`, a text editor for `.txt`).
+  </Step>
+  <Step title="View or edit the file in its default application">
+    Work with the file normally. You can make and save changes directly inside the application that opened it.
+
+    A small **"File opened in temporary view mode"** dialog stays on top of other windows as a reminder that the file is currently decrypted.
+
+    <Warning>
+      **Before clicking Save Edits & Relock**, make sure you have saved your changes inside the application and closed the file there. If the file is still open in another application when you relock, Secure Crypt may not be able to read the latest version.
+    </Warning>
+  </Step>
+  <Step title="Click Save Edits & Relock">
+    When you are done, click **🔒 SAVE EDITS & RELOCK** in the Secure Crypt dialog. The app reads the (possibly modified) file from the temp directory, generates a new random salt and nonce, re-encrypts using your password, and writes the result back to the original `.scrypt` file. The temporary directory is then deleted.
+
+    A **"Changes saved. File re-locked."** message confirms that the operation is complete.
+  </Step>
+</Steps>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Locking Files and Folders" icon="lock" href="/guides/locking-files">
+    Learn how to use Lock File, Lock Folder, Force Lock, and Mandatory Lock, and understand when to use each mode.
+  </Card>
+  <Card title="Quick View In Depth" icon="bolt" href="/guides/quick-view">
+    Explore how Quick View works for both files and folders, including editing in place and the automatic relock flow.
+  </Card>
+  <Card title="Sharing Encrypted Files" icon="share" href="/guides/sharing-encrypted-files">
+    Best practices for sharing `.scrypt` and `.scryptfold` files with others, including the bundled README for recipients.
+  </Card>
+  <Card title="Encryption Details" icon="shield" href="/reference/encryption-details">
+    A technical reference covering the binary file format, PBKDF2 key derivation parameters, AES-256-GCM, and the Mandatory Lock flag byte.
+  </Card>
+</CardGroup>

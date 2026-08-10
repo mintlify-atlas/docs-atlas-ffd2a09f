@@ -1,20 +1,68 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "Secure Crypt: AES-256-GCM File Encryption for Everyone"
+sidebarTitle: "Home"
+description: "Secure Crypt encrypts files and folders with AES-256-GCM. Download a single executable for Windows, macOS, or Linux — no installation required."
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+Secure Crypt is a desktop application that protects your files and folders with **AES-256-GCM** authenticated encryption. It runs as a standalone executable on Windows, macOS, and Linux — no Python runtime or dependencies needed. Lock a file in seconds, share it safely, and unlock it on any supported platform with the correct password.
 
-<Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Tip>
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Download the prebuilt executable for your operating system and get running in minutes.
+  </Card>
+  <Card title="Quickstart" icon="bolt" href="/quickstart">
+    Encrypt your first file in under a minute with this step-by-step walkthrough.
+  </Card>
+  <Card title="Locking Files & Folders" icon="lock" href="/guides/locking-files">
+    Permanently encrypt individual files or entire folder trees with a single password.
+  </Card>
+  <Card title="Quick View Mode" icon="eye" href="/guides/quick-view">
+    Temporarily decrypt a file to view or edit it, then automatically re-encrypt on save.
+  </Card>
+  <Card title="Sharing Encrypted Files" icon="share-nodes" href="/guides/sharing-encrypted-files">
+    Send encrypted files to others and guide recipients through opening them securely.
+  </Card>
+  <Card title="Encryption Details" icon="shield-halved" href="/reference/encryption-details">
+    Understand the AES-256-GCM algorithm, PBKDF2 key derivation, and binary file format.
+  </Card>
+</CardGroup>
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+## What Secure Crypt Does
+
+<Steps>
+  <Step title="Choose a file or folder">
+    Use the Lock File, Lock Folder, or Quick View buttons to select the target. Secure Crypt accepts any file type and any folder structure.
+  </Step>
+  <Step title="Enter a password">
+    You are prompted for a password (and confirmation when locking). Secure Crypt derives a 256-bit key using PBKDF2-SHA256 with a random 16-byte salt — the same password always produces a different ciphertext.
+  </Step>
+  <Step title="Encrypt or decrypt">
+    Locking produces a `.scrypt` file (or `.scryptfold` for folders). Unlocking restores the original. Quick View decrypts to a temporary location, opens the file in its default application, and re-encrypts when you click **Save & Relock**.
+  </Step>
+  <Step title="Share or store safely">
+    The encrypted file contains no metadata about its original name beyond the file extension. Share it by email, cloud storage, or USB — only someone with the correct password can open it.
+  </Step>
+</Steps>
+
+## Key Features
+
+<CardGroup cols={3}>
+  <Card title="AES-256-GCM" icon="shield">
+    Authenticated encryption prevents both decryption and undetected tampering without the correct key.
+  </Card>
+  <Card title="Quick View" icon="eye">
+    Open encrypted files in any application without a permanent unlock step.
+  </Card>
+  <Card title="Folder Encryption" icon="folder-lock">
+    Zip-based folder encryption keeps directory structure intact inside the encrypted archive.
+  </Card>
+  <Card title="Force Lock" icon="key">
+    Mark a file as Quick-View-only so recipients cannot permanently decrypt it.
+  </Card>
+  <Card title="Cross-Platform" icon="laptop">
+    Native executables for Windows, macOS, and Linux with no runtime dependencies.
+  </Card>
+  <Card title="Random Salt & Nonce" icon="shuffle">
+    Each encryption operation uses a fresh 16-byte salt and 12-byte nonce for forward secrecy.
+  </Card>
+</CardGroup>
